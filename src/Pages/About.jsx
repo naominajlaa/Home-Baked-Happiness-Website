@@ -2,7 +2,7 @@ export default function About() {
   return (
     <section className="section page-section about-layout">
       <img
-        src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1000"
+        src="/assets/Mede-Salted-Egg.jpe"
         alt="Suasana menyiapkan hidangan"
       />
       <div>

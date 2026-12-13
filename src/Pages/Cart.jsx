@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { getProducts } from "../Utils/storage";
 import { getWhatsAppUrl } from "../Utils/whatsapp";
 import { useCart } from "../Components/CartFeature.jsx";
+import { getProductImage } from "../Utils/images";
+import { money } from "../Data";
 
 export default function Cart() {
   const { items, setQuantity, removeFromCart } = useCart();
@@ -12,12 +14,20 @@ export default function Cart() {
   }));
   const validEntries = entries.filter(({ product }) => product);
   const canCheckout =
-    entries.length > 0 && entries.every(({ product }) => product);
+    entries.length > 0 &&
+    entries.every(({ product }) => product?.available);
+  const total = validEntries.reduce(
+    (sum, { product, quantity }) =>
+      sum + Number(product.price || 0) * quantity,
+    0,
+  );
   const message = [
     "Halo Home Baked Happiness, saya ingin memesan:",
     ...validEntries.map(
-      ({ product, quantity }) => `- ${product.name} x${quantity}`,
+      ({ product, quantity }) =>
+        `- ${product.name} x${quantity} (${money(product.price * quantity)})`,
     ),
+    `Total: ${money(total)}`,
     "Mohon konfirmasi pesanan saya. Terima kasih.",
   ].join("\n");
 
@@ -40,7 +50,7 @@ export default function Cart() {
                 {product ? (
                   <>
                     <div className="cart-item-info">
-                      {product.image && <img src={product.image} alt="" />}
+                      <img src={getProductImage(product)} alt="" />
                       <div>
                         <h2>{product.name}</h2>
                         {!product.available && <p>Saat ini habis</p>}
@@ -92,6 +102,10 @@ export default function Cart() {
               </article>
             ))}
           </div>
+          <div className="cart-summary">
+            <span>Total</span>
+            <strong>{money(total)}</strong>
+          </div>
           {canCheckout ? (
             <a
               className="button cart-checkout"
@@ -103,7 +117,7 @@ export default function Cart() {
             </a>
           ) : (
             <button className="button cart-checkout" type="button" disabled>
-              Hapus produk yang sudah tidak tersedia untuk checkout
+              Checkout tidak tersedia karena ada produk habis
             </button>
           )}
         </>

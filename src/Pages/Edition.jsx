@@ -24,7 +24,10 @@ export default function Editions() {
         return (
           <div className="seasonal-edition" key={edition.id}>
             <article className="edition-detail">
-              <img src={edition.banner} alt={`Banner ${edition.name}`} />
+              <img
+                src={edition.banner || "/assets/nastar.jpe"}
+                alt={`Banner ${edition.name}`}
+              />
               <div>
                 <h2>{edition.name}</h2>
                 <p>{edition.period}</p>

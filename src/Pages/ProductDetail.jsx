@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getProducts } from "../Utils/storage";
 import { useCart } from "../Components/CartFeature.jsx";
+import { getProductImage } from "../Utils/images";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -15,10 +16,10 @@ export default function ProductDetail() {
         <Link to="/katalog">Kembali ke katalog</Link>
       </section>
     );
-  const { name, image, description, available, variants, category } = product;
+  const { name, description, available, variants, category } = product;
   return (
     <section className="section detail-layout">
-      <img src={image} alt={name} />
+      <img src={getProductImage(product)} alt={name} />
       <div>
         <span className="eyebrow">{category}</span>
         <h1>{name}</h1>

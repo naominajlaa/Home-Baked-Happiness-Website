@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import ProductCard from "../Components/ProductCard";
 import { getEditions, getProducts } from "../Utils/storage";
-import { getWhatsAppUrl } from "../Utils/whatsapp";
 
 export default function Home() {
   const products = getProducts();
@@ -23,18 +22,16 @@ export default function Home() {
             <Link className="button" to="/katalog">
               Lihat Katalog
             </Link>
-            <a
+            <Link
               className="button button-outline"
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noreferrer"
+              to="/keranjang"
             >
               Pesan Sekarang
-            </a>
+            </Link>
           </div>
         </div>
         <img
-          src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1200"
+          src="/assets/choco-spikoek.jpe"
           alt="Hidangan makanan tersaji di meja"
         />
       </section>
@@ -59,7 +56,10 @@ export default function Home() {
         <div className="edition-grid">
           {editions.map((edition) => (
             <article className="edition-card" key={edition.id}>
-              <img src={edition.banner} alt={`Edisi ${edition.name}`} />
+              <img
+                src={edition.banner || "/assets/nastar.jpe"}
+                alt={`Edisi ${edition.name}`}
+              />
               <div>
                 <h3>{edition.name}</h3>
                 <p>{edition.period}</p>
