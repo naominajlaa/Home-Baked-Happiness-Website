@@ -16,7 +16,10 @@ export const readData = (key, fallback) => {
 export const saveData = (key, value) =>
   localStorage.setItem(key, JSON.stringify(value));
 
-export const getProducts = () => readData("hbh_products", initialProducts);
+export const getProducts = () => {
+  const saved = readData("hbh_products", initialProducts);
+  return Array.isArray(saved) && saved.length ? saved : initialProducts;
+};
 export const getEditions = () => readData("hbh_editions", initialEditions);
 export const getTestimonials = () =>
   readData("hbh_testimonials", initialTestimonials);
