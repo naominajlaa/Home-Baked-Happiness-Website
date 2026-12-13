@@ -1,0 +1,1137 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+/* === Pengaturan global dan variabel warna === */
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #f7f9fc;
+  background: #07182f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --navy: #07182f;
+  --navy-light: #102a4d;
+  --navy-lift: #15365f;
+  --gold: #ffd166;
+  --gold-light: #fff0a8;
+  --dark: #f7f9fc;
+  --muted: #b8c5d6;
+}
+
+/* === Reset dasar dan elemen HTML umum === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--dark);
+  background: var(--navy);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+select {
+  cursor: pointer;
+}
+
+/* === Header situs dan navigasi utama === */
+.site-header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 78px;
+  padding: 16px 5%;
+  background: var(--navy);
+  border-bottom: 1px solid #ffd16638;
+}
+
+.brand {
+  color: var(--gold);
+  font:
+    700 20px "Playfair Display",
+    serif;
+  white-space: nowrap;
+}
+
+.brand span {
+  display: block;
+  color: var(--dark);
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.site-header nav a {
+  color: #cbd6e5;
+  font-size: 13px;
+}
+
+.site-header nav a.active {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.nav-order,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 19px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-order:hover,
+.button:hover {
+  border-color: var(--gold-light);
+  background: var(--gold-light);
+}
+
+.button-outline {
+  border-color: var(--gold);
+  background: transparent;
+  color: var(--gold-light);
+}
+
+.button-outline:hover {
+  background: #ffd16614;
+}
+
+.button-light {
+  border-color: var(--gold);
+  background: transparent;
+  color: var(--gold-light);
+}
+
+/* === Section hero bagian atas halaman === */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 490px;
+  background: var(--navy);
+}
+
+.hero-copy {
+  align-self: center;
+  padding: 80px 10% 70px 12%;
+}
+
+.hero h1,
+.hero h2,
+.section h1,
+.section h2,
+.detail-layout h1,
+.page-section > h1,
+.about-layout h2,
+.not-found h1 {
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+}
+
+.admin-title h1,
+.admin-panel h2,
+.login-card h1 {
+  color: #fff;
+  font-family: "Playfair Display", serif;
+}
+
+.hero h1 {
+  margin: 14px 0;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.12;
+}
+
+.hero p {
+  max-width: 470px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.hero > img {
+  width: 100%;
+  height: 100%;
+  max-height: 570px;
+  object-fit: cover;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* === Section konten umum dan judul === */
+.section {
+  padding: 76px 7%;
+}
+
+.section:nth-of-type(even),
+.seasonal {
+  background: var(--navy-light);
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.section h2 {
+  margin: 8px 0;
+  font-size: 34px;
+}
+
+.section p,
+.product-content p,
+.edition-card p,
+.info-card li,
+.login-card small {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.section-heading > a,
+.text-link,
+.price,
+.login-card > a,
+.not-found a {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* === Daftar kartu produk === */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ffd16626;
+  border-radius: 8px;
+  background: var(--navy-light);
+}
+
+.product-image {
+  position: relative;
+  display: block;
+  height: 220px;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sold-label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 7px 12px;
+  border: 1px solid #ffd16666;
+  border-radius: 3px;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-size: 12px;
+}
+
+.sold-label.inline {
+  position: static;
+  display: inline-block;
+}
+
+.product-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.product-content small {
+  color: #9fb0c4;
+  font-size: 11px;
+}
+
+.product-content h3,
+.edition-card h3,
+.info-card h2 {
+  color: var(--dark);
+  font-family: "Playfair Display", serif;
+}
+
+.product-content h3 {
+  margin: 8px 0;
+  font-size: 21px;
+}
+
+.product-content p {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.product-content .button {
+  margin-top: 16px;
+}
+
+/* === Status produk yang tidak tersedia === */
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* === Bagian edisi musiman dan kartu edisinya === */
+.seasonal {
+  text-align: center;
+}
+
+.edition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.edition-card {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid #ffd16626;
+  border-radius: 7px;
+  background: var(--navy-light);
+  text-align: left;
+}
+
+.edition-card img {
+  width: 42%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.edition-card div {
+  padding: 18px;
+}
+
+.edition-card h3 {
+  margin: 0;
+}
+
+/* === Footer situs === */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 36px 7%;
+  border-top: 1px solid #ffd16640;
+  background: #051225;
+  color: #fff;
+}
+
+.site-footer p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* === Judul dan tata letak halaman katalog === */
+.page-section {
+  min-height: 65vh;
+  color: var(--dark);
+}
+
+.page-section > h1 {
+  margin: 10px 0;
+  font-size: 42px;
+}
+
+.catalog-tools {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+/* === Pencarian dan filter katalog === */
+.catalog-tools input {
+  flex: 1;
+}
+
+.catalog-tools input,
+.catalog-tools select,
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b8c5d63b;
+  border-radius: 5px;
+  background: var(--navy-lift);
+  color: #fff;
+}
+
+.catalog-tools input::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: #9fb0c4;
+}
+
+.catalog-tools input:focus,
+.catalog-tools select:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+  outline: 2px solid #ffd16644;
+}
+
+/* === Halaman detail produk === */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.detail-layout > img {
+  width: 100%;
+  max-height: 520px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.detail-layout h1 {
+  font-size: 42px;
+}
+
+.detail-layout p,
+.detail-layout strong {
+  color: var(--dark);
+}
+
+.narrow {
+  max-width: 850px;
+  margin: auto;
+}
+
+/* === Komponen kartu form dan konten === */
+.form-card,
+.info-card,
+.testimonial-grid blockquote,
+.edition-detail {
+  border: 1px solid #ffd16626;
+  border-radius: 8px;
+  background: var(--navy-light);
+}
+
+.form-card {
+  display: grid;
+  gap: 17px;
+  padding: 28px;
+  box-shadow: 0 8px 30px #60442a0b;
+}
+
+.form-card label,
+.admin-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-card textarea,
+.admin-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-top: 1px solid #ffd16626;
+}
+
+/* === Pesan sukses dan pesan error === */
+.success-message {
+  color: #79d0a1 !important;
+  font-size: 13px;
+}
+
+.error-message {
+  color: #ff9d94 !important;
+}
+
+.edition-detail {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  align-items: center;
+  gap: 24px;
+  margin: 18px 0;
+  padding: 14px;
+}
+
+/* === Detail edisi dan informasi tambahan === */
+.edition-detail img {
+  width: 100%;
+  height: 150px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.info-grid,
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.info-card {
+  padding: 26px;
+}
+
+.info-card h2 {
+  font-size: 25px;
+}
+
+.info-card li {
+  line-height: 2;
+}
+
+/* === Kartu testimoni pelanggan === */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.testimonial-grid blockquote {
+  margin: 0;
+  padding: 26px;
+}
+
+.testimonial-grid p {
+  color: var(--dark);
+  font:
+    20px "Playfair Display",
+    serif;
+}
+
+.testimonial-grid cite {
+  color: var(--dark);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.stars {
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+/* === Bagian halaman About === */
+.about-layout {
+  align-items: center;
+  gap: 48px;
+}
+
+.about-layout img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.social-note {
+  margin-top: 28px;
+}
+
+.not-found {
+  padding: 100px 20px;
+  background: var(--navy);
+  color: #fff;
+  text-align: center;
+}
+
+/* === Layout dan sidebar halaman admin === */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  min-height: 100vh;
+  background: var(--navy);
+}
+
+.admin-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 18px;
+  border-right: 1px solid #ffd16630;
+  background: #051225;
+}
+
+.admin-sidebar h2 {
+  color: var(--gold);
+  font-family: "Playfair Display", serif;
+}
+
+.admin-sidebar a {
+  padding: 11px 12px;
+  border-radius: 5px;
+  color: #d4dfec;
+}
+
+.admin-sidebar a.active,
+.admin-sidebar a:hover {
+  border-left: 3px solid var(--gold);
+  background: var(--navy-light);
+  color: #fff;
+}
+
+.admin-sidebar button {
+  margin-top: 20px;
+}
+
+.admin-content {
+  min-width: 0;
+  padding: 38px;
+  color: var(--dark);
+}
+
+.admin-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+/* === Statistik ringkasan dashboard === */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stats-grid article,
+.admin-panel {
+  margin-bottom: 18px;
+  padding: 22px;
+  border: 1px solid #ffd16630;
+  border-radius: 7px;
+  background: var(--navy-light);
+}
+
+.stats-grid small {
+  display: block;
+  color: var(--muted);
+}
+
+.stats-grid strong {
+  display: block;
+  margin-top: 12px;
+  color: var(--dark);
+  font-size: 30px;
+}
+
+/* === Form, checkbox, dan daftar admin === */
+.admin-form {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-form label,
+.check-row label,
+.admin-list label,
+.table-wrap {
+  color: var(--dark);
+}
+
+.check-row {
+  display: flex;
+  gap: 22px;
+}
+
+.check-row label,
+.admin-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.check-row input,
+.admin-list input[type="checkbox"] {
+  width: auto;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--dark);
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 13px;
+  border-bottom: 1px solid #ffd16620;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--gold-light);
+}
+
+td small {
+  display: block;
+  color: var(--muted);
+}
+
+.small-button {
+  padding: 7px 10px;
+  border: 1px solid #ffd16666;
+  border-radius: 4px;
+  background: var(--navy-lift);
+  color: var(--gold-light);
+}
+
+.small-button.danger {
+  color: #ffaaa2;
+}
+
+.admin-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.admin-list .admin-panel {
+  margin: 0;
+}
+
+.admin-list input:not([type="checkbox"]) {
+  margin-top: 7px;
+}
+
+.admin-content select {
+  min-width: 120px;
+}
+
+/* === Halaman login admin === */
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 20px;
+  background: var(--navy);
+}
+
+.login-card {
+  width: min(440px, 100%);
+  padding: 32px;
+  border: 1px solid #ffd16638;
+  border-radius: 8px;
+  background: var(--navy-light);
+}
+
+.login-card h1 {
+  color: #fff;
+}
+
+.empty-state {
+  padding: 30px;
+  border-radius: 6px;
+  background: var(--navy-light);
+  color: var(--dark);
+}
+
+/* === Form ulasan/testimoni pengguna === */
+.review-form {
+  max-width: 680px;
+  margin-top: 30px;
+}
+
+.review-form h2 {
+  margin: 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+}
+
+.review-form .button {
+  justify-self: start;
+}
+
+.review-form p {
+  margin: 0;
+}
+
+/* === Pemilihan produk pada halaman edisi admin === */
+.edition-selected-products {
+  max-height: 190px;
+  margin: 10px 0 18px;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.edition-selected-products li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ffd16620;
+  color: var(--dark);
+  font-size: 13px;
+}
+
+.admin-list .edition-product-search {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 8px;
+  font-size: 13px;
+}
+
+.edition-product-results {
+  max-height: 190px;
+  margin: 8px 0 16px;
+  overflow: auto;
+  border: 1px solid #ffd16630;
+  border-radius: 5px;
+}
+
+.edition-product-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #ffd16620;
+  background: transparent;
+  color: var(--dark);
+  text-align: left;
+}
+
+.edition-product-result:last-child {
+  border-bottom: 0;
+}
+
+.edition-product-result:hover {
+  background: var(--navy-lift);
+}
+
+.edition-product-result span {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.edition-product-empty {
+  font-size: 13px;
+}
+
+.seasonal-edition {
+  margin-bottom: 36px;
+}
+
+.seasonal-edition > h2 {
+  margin-top: 24px;
+}
+
+/* === Halaman keranjang belanja === */
+.cart-page {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.cart-items {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid #ffd16630;
+  border-radius: 8px;
+  background: var(--navy-light);
+}
+
+.cart-item-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cart-item-info img {
+  width: 82px;
+  height: 82px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.cart-item-info h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.cart-item-info p,
+.cart-item > p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.cart-item-actions,
+.quantity-control {
+  display: flex;
+  align-items: center;
+}
+
+.cart-item-actions {
+  gap: 18px;
+}
+
+.quantity-control {
+  gap: 12px;
+}
+
+.quantity-control button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ffd16666;
+  border-radius: 4px;
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.quantity-control button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cart-checkout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cart-item-actions > strong,
+.cart-summary strong {
+  color: #fff;
+}
+
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  max-width: 420px;
+  margin: 26px 0 18px auto;
+  padding-top: 16px;
+  border-top: 1px solid #ffd16630;
+}
+
+.cart-checkout {
+  margin-left: auto;
+}
+
+.cart-empty {
+  margin-top: 28px;
+}
+
+.cart-empty .button {
+  margin-top: 10px;
+}
+
+/* === Penyesuaian responsif tablet (maksimal 900px) === */
+@media (max-width: 900px) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .site-header nav {
+    order: 3;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .hero-copy {
+    padding: 50px 8%;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* === Penyesuaian responsif mobile (maksimal 620px) === */
+@media (max-width: 620px) {
+  .site-header {
+    position: static;
+    justify-content: center;
+  }
+
+  .site-header nav {
+    gap: 9px 14px;
+  }
+
+  .site-header nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 55px 7%;
+  }
+
+  .hero > img {
+    height: 260px;
+  }
+
+  .section {
+    padding: 52px 6%;
+  }
+
+  .product-grid,
+  .edition-grid,
+  .info-grid,
+  .testimonial-grid,
+  .about-layout,
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    height: 230px;
+  }
+
+  .edition-card {
+    display: block;
+  }
+
+  .edition-card img {
+    width: 100%;
+    height: 170px;
+  }
+
+  .edition-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .edition-detail img {
+    height: 190px;
+  }
+
+  .form-row,
+  .admin-shell,
+  .admin-list {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    display: block;
+  }
+
+  .admin-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px;
+  }
+
+  .admin-sidebar h2 {
+    grid-column: 1 / -1;
+  }
+
+  .admin-sidebar button {
+    margin: 0;
+  }
+
+  .admin-content {
+    padding: 20px 12px;
+  }
+
+  .catalog-tools {
+    flex-direction: column;
+  }
+
+  .page-section > h1 {
+    font-size: 34px;
+  }
+
+  .cart-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cart-item-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .cart-item-info img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .cart-summary {
+    max-width: none;
+  }
+}
