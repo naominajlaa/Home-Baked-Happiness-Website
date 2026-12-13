@@ -1,4 +1,8 @@
-import { initialEditions, initialProducts, initialTestimonials } from "../data";
+import {
+  initialEditions,
+  initialProducts,
+  initialTestimonials,
+} from "../Data.js";
 
 export const readData = (key, fallback) => {
   try {
