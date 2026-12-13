@@ -1,21 +1,18 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "./CartFeature.jsx";
+import { getProductImage } from "../Utils/images";
 
 export default function ProductCard({ product }) {
   const [added, setAdded] = useState(false);
   const { addToCart } = useCart();
-  const { id, name, image, description, available, category } = product;
+  const { id, name, description, available, category } = product;
+  const productImage = getProductImage(product);
+
   return (
     <article className="product-card">
       <Link to={`/produk/${id}`} className="product-image">
-        <img
-          src={
-            image || "https://placehold.co/600x420?text=Home+Baked+Happiness"
-          }
-          alt={name}
-          loading="lazy"
-        />
+        <img src={productImage} alt={name} loading="lazy" />
         {!available && <span className="sold-label">Habis</span>}
       </Link>
       <div className="product-content">

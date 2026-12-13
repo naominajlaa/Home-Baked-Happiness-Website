@@ -1,6 +1,10 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
+import { useCart } from "./CartFeature.jsx";
 
 export default function Layout() {
+  const { items } = useCart();
+  const cartCount = items.reduce((total, item) => total + item.quantity, 0);
+
   return (
     <>
       <header className="site-header">
@@ -15,9 +19,9 @@ export default function Layout() {
           <NavLink to="/testimoni">Testimoni</NavLink>
           <NavLink to="/kontak">Kontak</NavLink>
         </nav>
-        <a className="nav-order" href="_blank" rel="noreferrer">
-          Pesan
-        </a>
+        <Link className="nav-order" to="/keranjang">
+          Keranjang ({cartCount})
+        </Link>
       </header>
       <main>
         <Outlet />
