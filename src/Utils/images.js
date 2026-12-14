@@ -1,11 +1,11 @@
 export const productImages = {
-  "mede salted egg": "/assets/Mede-Salted-Egg.jpe",
-  "choco spikoek": "/assets/choco-spikoek.jpe",
-  kastangel: "/assets/kastangel.jpe",
-  nastar: "/assets/nastar.jpe",
-  "putri salju pandan keju": "/assets/putri-salju-pandan-keju.jpe",
-  "sagu keju": "/assets/sagu-keju.jpe",
-  "strawberry buttercookie": "/assets/strawberry-buttercookie.jpe",
+  "mede salted egg": "/assets/photos/Mede-Salted-Egg.jpe",
+  "choco spikoek": "/assets/photos/choco-spikoek.jpe",
+  kastangel: "/assets/photos/kastangel.jpe",
+  nastar: "/assets/photos/nastar.jpe",
+  "putri salju pandan keju": "/assets/photos/putri-salju-pandan-keju.jpe",
+  "sagu keju": "/assets/photos/sagu-keju.jpe",
+  "strawberry buttercookie": "/assets/photos/strawberry-buttercookie.jpe",
 };
 
 export function getProductImage(product = {}) {
@@ -15,9 +15,9 @@ export function getProductImage(product = {}) {
   );
 
   return (
+    product.image ||
     productImages[normalizedName] ||
     nameMatch?.[1] ||
-    product.image ||
-    "/assets/nastar.jpe"
+    "/assets/photos/nastar.jpe"
   );
 }
