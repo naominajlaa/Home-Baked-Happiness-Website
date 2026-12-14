@@ -1,10 +1,27 @@
-import { getEditions, getProducts } from "../Utils/storage";
+import { getEditions } from "../Utils/storage";
 import ProductCard from "../Components/ProductCard";
 import { getWhatsAppUrl } from "../Utils/whatsapp";
+import { useProducts } from "../Utils/ProductsContext.jsx";
 
 export default function Editions() {
   const editions = getEditions().filter(({ active }) => active);
-  const products = getProducts();
+  const { products, loading, error } = useProducts();
+  if (loading) {
+    return (
+      <section className="section page-section">
+        <p role="status">Memuat produk...</p>
+      </section>
+    );
+  }
+  if (error) {
+    return (
+      <section className="section page-section">
+        <p className="error-message" role="alert">
+          Produk gagal dimuat: {error}
+        </p>
+      </section>
+    );
+  }
   return (
     <section className="section page-section">
       <span className="eyebrow">Seasonal collection</span>

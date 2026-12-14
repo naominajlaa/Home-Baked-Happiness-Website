@@ -50,8 +50,6 @@ export default function Order() {
 
   const selected = products.find((p) => String(p.id) === form.product);
 
-  const total = selected ? selected.price * Number(form.quantity) : 0;
-
   const update = (e) => {
     setForm((old) => ({
       ...old,
@@ -66,11 +64,6 @@ export default function Order() {
 
     if (!selected) {
       setError("Silakan pilih produk.");
-      return;
-    }
-
-    if (Number(form.quantity) > selected.stock) {
-      setError("Stok produk tidak mencukupi.");
       return;
     }
 
@@ -125,7 +118,7 @@ export default function Order() {
 
           {products.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.name} - Rp {Number(p.price).toLocaleString("id-ID")}
+              {p.name}
             </option>
           ))}
         </select>
@@ -168,8 +161,6 @@ export default function Order() {
 
         <label>Catatan</label>
         <textarea name="note" value={form.note} onChange={update} />
-
-        <h3>Total: Rp {Number(total).toLocaleString("id-ID")}</h3>
 
         <button className="button" type="submit">
           Kirim Pesanan

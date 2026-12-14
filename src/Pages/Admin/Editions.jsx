@@ -1,25 +1,22 @@
 import { useState } from "react";
-import { getEditions, getProducts, saveData } from "../../Utils/storage";
+import { getEditions, saveData } from "../../Utils/storage";
+import { useProducts } from "../../Utils/ProductsContext.jsx";
 
 export default function ManageEditions() {
   const [items, setItems] = useState(getEditions());
-  const [products] = useState(getProducts());
+  const { products, loading, error } = useProducts();
   const [periods, setPeriods] = useState(
     Object.fromEntries(items.map((i) => [i.id, i.period])),
   );
-  const [selectedProducts, setSelectedProducts] = useState(() =>
-    Object.fromEntries(
-      items.map((item) => [
-        item.id,
-        item.productIds ??
-          products
-            .filter((product) => product.available)
-            .slice(0, 3)
-            .map((product) => product.id),
-      ]),
-    ),
-  );
+  const [selectedProducts, setSelectedProducts] = useState({});
   const [productSearch, setProductSearch] = useState({});
+  const getSelectedProductIds = (item) =>
+    selectedProducts[item.id] ??
+    item.productIds ??
+    products
+      .filter((product) => product.available)
+      .slice(0, 3)
+      .map((product) => product.id);
   const toggle = (id) => {
     const next = items.map((i) =>
       i.id === id ? { ...i, active: !i.active, period: periods[id] } : i,
@@ -35,14 +32,19 @@ export default function ManageEditions() {
     saveData("hbh_editions", next);
     alert("Periode disimpan.");
   };
-  const saveProducts = (id) => {
-    const next = items.map((item) =>
-      item.id === id ? { ...item, productIds: selectedProducts[id] } : item,
+  const saveProducts = (item) => {
+    const next = items.map((edition) =>
+      edition.id === item.id
+        ? { ...edition, productIds: getSelectedProductIds(item) }
+        : edition,
     );
     setItems(next);
     saveData("hbh_editions", next);
     alert("Produk edisi disimpan.");
   };
+
+  if (loading) return <p role="status">Memuat produk...</p>;
+  if (error) return <p role="alert">Produk gagal dimuat: {error}</p>;
 
   return (
     <>
@@ -77,10 +79,10 @@ export default function ManageEditions() {
             >
               Simpan Periode
             </button>
-            <h3>Produk edisi ({(selectedProducts[item.id] || []).length})</h3>
-            {(selectedProducts[item.id] || []).length ? (
+            <h3>Produk edisi ({getSelectedProductIds(item).length})</h3>
+            {getSelectedProductIds(item).length ? (
               <ul className="edition-selected-products">
-                {(selectedProducts[item.id] || []).map((productId) => {
+                {getSelectedProductIds(item).map((productId) => {
                   const product = products.find(
                     (entry) => entry.id === productId,
                   );
@@ -98,7 +100,7 @@ export default function ManageEditions() {
                         onClick={() =>
                           setSelectedProducts((old) => ({
                             ...old,
-                            [item.id]: (old[item.id] || []).filter(
+                            [item.id]: getSelectedProductIds(item).filter(
                               (id) => id !== product.id,
                             ),
                           }))
@@ -134,7 +136,7 @@ export default function ManageEditions() {
                 {products
                   .filter(
                     (product) =>
-                      !(selectedProducts[item.id] || []).includes(product.id),
+                      !getSelectedProductIds(item).includes(product.id),
                   )
                   .filter((product) =>
                     product.name
@@ -149,7 +151,10 @@ export default function ManageEditions() {
                       onClick={() => {
                         setSelectedProducts((old) => ({
                           ...old,
-                          [item.id]: [...(old[item.id] || []), product.id],
+                          [item.id]: [
+                            ...getSelectedProductIds(item),
+                            product.id,
+                          ],
                         }));
                         setProductSearch((old) => ({ ...old, [item.id]: "" }));
                       }}
@@ -161,7 +166,7 @@ export default function ManageEditions() {
                   ))}
                 {!products.some(
                   (product) =>
-                    !(selectedProducts[item.id] || []).includes(product.id) &&
+                    !getSelectedProductIds(item).includes(product.id) &&
                     product.name
                       .toLowerCase()
                       .includes(productSearch[item.id].trim().toLowerCase()),
@@ -174,7 +179,7 @@ export default function ManageEditions() {
             )}
             <button
               className="button button-outline"
-              onClick={() => saveProducts(item.id)}
+              onClick={() => saveProducts(item)}
             >
               Simpan Produk
             </button>

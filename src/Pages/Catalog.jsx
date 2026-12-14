@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import ProductCard from "../Components/ProductCard";
 import { categories } from "../Data";
-import { getProducts } from "../Utils/storage";
+import { useProducts } from "../Utils/ProductsContext.jsx";
 
 export default function Catalog() {
   const [category, setCategory] = useState("Semua");
   const [search, setSearch] = useState("");
-  const products = getProducts();
+  const { products, loading, error } = useProducts();
   const filtered = useMemo(
     () =>
       products.filter((product) => {
@@ -20,10 +20,10 @@ export default function Catalog() {
     [products, category, search],
   );
   return (
-    <section className="section page-section">
+    <section className="section page-section catalog-page">
       <span className="eyebrow">Our menu</span>
       <h1>Katalog Produk</h1>
-      <p>
+      <p className="catalog-intro">
         Pilih menu favorit untuk acara, kebutuhan kantor, atau teman bersantai.
       </p>
       <div className="catalog-tools">
@@ -43,14 +43,24 @@ export default function Catalog() {
           ))}
         </select>
       </div>
-      {filtered.length ? (
+      {loading ? (
+        <p className="catalog-status" role="status">
+          Memuat produk...
+        </p>
+      ) : error ? (
+        <p className="catalog-status catalog-status-error" role="alert">
+          Produk gagal dimuat: {error}
+        </p>
+      ) : filtered.length ? (
         <div className="product-grid">
           {filtered.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       ) : (
-        <p className="empty-state">Produk tidak ditemukan.</p>
+        <p className="catalog-status catalog-status-empty">
+          Produk tidak ditemukan.
+        </p>
       )}
     </section>
   );

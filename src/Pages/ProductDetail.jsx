@@ -1,14 +1,31 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { getProducts } from "../Utils/storage";
+import { useProducts } from "../Utils/ProductsContext.jsx";
 import { useCart } from "../Components/CartFeature.jsx";
 import { getProductImage } from "../Utils/images";
 
 export default function ProductDetail() {
   const { id } = useParams();
   const { addToCart } = useCart();
+  const { products, loading, error } = useProducts();
   const [added, setAdded] = useState(false);
-  const product = getProducts().find((item) => item.id === Number(id));
+  if (loading) {
+    return (
+      <section className="section">
+        <p role="status">Memuat produk...</p>
+      </section>
+    );
+  }
+  if (error) {
+    return (
+      <section className="section">
+        <p className="error-message" role="alert">
+          Produk gagal dimuat: {error}
+        </p>
+      </section>
+    );
+  }
+  const product = products.find((item) => item.id === Number(id));
   if (!product)
     return (
       <section className="section">

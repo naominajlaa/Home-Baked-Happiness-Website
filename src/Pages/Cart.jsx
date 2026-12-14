@@ -1,12 +1,28 @@
 import { Link } from "react-router-dom";
-import { getProducts } from "../Utils/storage";
 import { getWhatsAppUrl } from "../Utils/whatsapp";
 import { useCart } from "../Components/CartFeature.jsx";
 import { getProductImage } from "../Utils/images";
+import { useProducts } from "../Utils/ProductsContext.jsx";
 
 export default function Cart() {
   const { items, setQuantity, removeFromCart } = useCart();
-  const products = getProducts();
+  const { products, loading, error } = useProducts();
+  if (loading) {
+    return (
+      <section className="section page-section cart-page">
+        <p role="status">Memuat produk...</p>
+      </section>
+    );
+  }
+  if (error) {
+    return (
+      <section className="section page-section cart-page">
+        <p className="error-message" role="alert">
+          Produk gagal dimuat: {error}
+        </p>
+      </section>
+    );
+  }
   const entries = items.map((item) => ({
     ...item,
     product: products.find((product) => product.id === item.productId),

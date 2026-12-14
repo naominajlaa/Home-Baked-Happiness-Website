@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import ProductCard from "../Components/ProductCard";
-import { getEditions, getProducts } from "../Utils/storage";
+import { getEditions } from "../Utils/storage";
+import { useProducts } from "../Utils/ProductsContext.jsx";
 
 export default function Home() {
-  const products = getProducts();
+  const { products, loading, error } = useProducts();
   const featured = products
     .filter(({ featured, available }) => featured && available)
     .slice(0, 3);
@@ -22,16 +23,13 @@ export default function Home() {
             <Link className="button" to="/katalog">
               Lihat Katalog
             </Link>
-            <Link
-              className="button button-outline"
-              to="/keranjang"
-            >
+            <Link className="button button-outline" to="/keranjang">
               Pesan Sekarang
             </Link>
           </div>
         </div>
         <img
-          src="/assets/choco-spikoek.jpe"
+          src="/assets/photos/Mede-Salted-Egg.jpe"
           alt="Hidangan makanan tersaji di meja"
         />
       </section>
@@ -43,11 +41,21 @@ export default function Home() {
           </div>
           <Link to="/katalog">Lihat semua →</Link>
         </div>
-        <div className="product-grid">
-          {featured.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {loading ? (
+          <p role="status">Memuat produk...</p>
+        ) : error ? (
+          <p className="error-message" role="alert">
+            Produk gagal dimuat: {error}
+          </p>
+        ) : featured.length ? (
+          <div className="product-grid">
+            {featured.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <p>Belum ada produk unggulan.</p>
+        )}
       </section>
       <section className="section seasonal">
         <span className="eyebrow">Special moments</span>

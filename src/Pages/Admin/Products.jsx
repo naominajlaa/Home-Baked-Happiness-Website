@@ -5,13 +5,12 @@ import {
   deleteProduct,
   uploadProductImage,
 } from "../../Utils/supabaseApi";
+import { useProducts } from "../../Utils/ProductsContext.jsx";
 
 const initialForm = {
   name: "",
   category: "Pastry",
-  price: "",
   description: "",
-  stock: 0,
   image: "",
   available: true,
   featured: false,
@@ -19,6 +18,7 @@ const initialForm = {
 };
 
 export default function Products() {
+  const { refresh: refreshCatalogProducts } = useProducts();
   const [products, setProducts] = useState([]);
   const [form, setForm] = useState(initialForm);
   const [file, setFile] = useState(null);
@@ -71,7 +71,7 @@ export default function Products() {
       setEditing(null);
       setMessage("Produk berhasil disimpan!");
 
-      await loadProducts();
+      await Promise.all([loadProducts(), refreshCatalogProducts()]);
     } catch (error) {
       setMessage(error.message);
     }
@@ -83,7 +83,7 @@ export default function Products() {
     try {
       await deleteProduct(id);
       setMessage("Produk berhasil dihapus!");
-      loadProducts();
+      await Promise.all([loadProducts(), refreshCatalogProducts()]);
     } catch (error) {
       setMessage(error.message);
     }
@@ -95,9 +95,7 @@ export default function Products() {
     setForm({
       name: product.name,
       category: product.category,
-      price: product.price,
       description: product.description || "",
-      stock: product.stock,
       image: product.image_url || "",
       available: product.available,
       featured: product.featured,
@@ -123,26 +121,6 @@ export default function Products() {
           <option>Catering</option>
           <option>Pudding</option>
         </select>
-
-        <label>Harga</label>
-        <input
-          name="price"
-          type="number"
-          min="0"
-          required
-          value={form.price}
-          onChange={update}
-        />
-
-        <label>Stok</label>
-        <input
-          name="stock"
-          type="number"
-          min="0"
-          required
-          value={form.stock}
-          onChange={update}
-        />
 
         <label>Deskripsi</label>
         <textarea
@@ -184,8 +162,8 @@ export default function Products() {
           <thead>
             <tr>
               <th>Nama</th>
-              <th>Harga</th>
-              <th>Stok</th>
+              <th>Kategori</th>
+              <th>Status</th>
               <th>Aksi</th>
             </tr>
           </thead>
@@ -194,8 +172,8 @@ export default function Products() {
             {products.map((product) => (
               <tr key={product.id}>
                 <td>{product.name}</td>
-                <td>Rp {Number(product.price).toLocaleString("id-ID")}</td>
-                <td>{product.stock}</td>
+                <td>{product.category}</td>
+                <td>{product.available ? "Tersedia" : "Tidak tersedia"}</td>
                 <td>
                   <button onClick={() => handleEdit(product)}>Edit</button>
 

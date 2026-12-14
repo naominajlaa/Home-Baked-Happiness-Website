@@ -15,9 +15,8 @@ export default function Layout() {
           <NavLink to="/">Beranda</NavLink>
           <NavLink to="/katalog">Katalog</NavLink>
           <NavLink to="/edisi">Edisi Spesial</NavLink>
-          <NavLink to="/pengiriman">Info</NavLink>
+          <NavLink to="/info-kontak">Info & Kontak</NavLink>
           <NavLink to="/testimoni">Testimoni</NavLink>
-          <NavLink to="/kontak">Kontak</NavLink>
         </nav>
         <Link className="nav-order" to="/keranjang">
           Keranjang ({cartCount})

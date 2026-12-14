@@ -40,7 +40,6 @@ export default function Orders() {
               <th>Customer</th>
               <th>Nomor HP</th>
               <th>Produk</th>
-              <th>Total</th>
               <th>Status</th>
             </tr>
           </thead>
@@ -58,8 +57,6 @@ export default function Orders() {
                     </div>
                   ))}
                 </td>
-
-                <td>Rp {Number(order.total).toLocaleString("id-ID")}</td>
 
                 <td>
                   <select

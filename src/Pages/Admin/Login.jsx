@@ -28,7 +28,17 @@ export default function Login() {
         });
 
       if (signInError) {
-        setError("Email atau password salah.");
+        if (signInError.code === "email_not_confirmed") {
+          setError(
+            "Email akun belum dikonfirmasi. Konfirmasi akun di Supabase Authentication → Users.",
+          );
+        } else if (signInError.code === "invalid_credentials") {
+          setError(
+            "Supabase menolak email/password. Pastikan user dibuat di proyek flgcvluuesxyojyhvslp, lalu reset password di Authentication → Users.",
+          );
+        } else {
+          setError(`Login Supabase gagal: ${signInError.message}`);
+        }
         return;
       }
 
