@@ -3,7 +3,6 @@ import { getProducts } from "../Utils/storage";
 import { getWhatsAppUrl } from "../Utils/whatsapp";
 import { useCart } from "../Components/CartFeature.jsx";
 import { getProductImage } from "../Utils/images";
-import { money } from "../Data";
 
 export default function Cart() {
   const { items, setQuantity, removeFromCart } = useCart();
@@ -16,18 +15,9 @@ export default function Cart() {
   const canCheckout =
     entries.length > 0 &&
     entries.every(({ product }) => product?.available);
-  const total = validEntries.reduce(
-    (sum, { product, quantity }) =>
-      sum + Number(product.price || 0) * quantity,
-    0,
-  );
   const message = [
     "Halo Home Baked Happiness, saya ingin memesan:",
-    ...validEntries.map(
-      ({ product, quantity }) =>
-        `- ${product.name} x${quantity} (${money(product.price * quantity)})`,
-    ),
-    `Total: ${money(total)}`,
+    ...validEntries.map(({ product, quantity }) => `- ${product.name} x${quantity}`),
     "Mohon konfirmasi pesanan saya. Terima kasih.",
   ].join("\n");
 
@@ -101,10 +91,6 @@ export default function Cart() {
                 )}
               </article>
             ))}
-          </div>
-          <div className="cart-summary">
-            <span>Total</span>
-            <strong>{money(total)}</strong>
           </div>
           {canCheckout ? (
             <a

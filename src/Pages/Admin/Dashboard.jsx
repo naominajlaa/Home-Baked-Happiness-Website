@@ -1,54 +1,54 @@
-import { getOrders, getProducts } from "../../Utils/storage";
-import { money } from "../../Data";
+import { useEffect, useState } from "react";
+import { supabase } from "../../Utils/supabase";
 
 export default function Dashboard() {
-  const orders = getOrders();
-  const products = getProducts();
-  const today = new Date().toDateString();
-  const todayOrders = orders.filter(
-    (item) => new Date(item.createdAt).toDateString() === today,
-  );
-  const portions = todayOrders.reduce(
-    (sum, item) => sum + Number(item.quantity || 0),
-    0,
-  );
-  const revenue = orders.reduce(
-    (sum, item) => sum + Number(item.total || 0),
-    0,
-  );
+  const [products, setProducts] = useState(0);
+  const [orders, setOrders] = useState(0);
+  const [pending, setPending] = useState(0);
+
+  useEffect(() => {
+    async function loadData() {
+      const p = await supabase
+        .from("products")
+        .select("*", { count: "exact", head: true });
+
+      const o = await supabase
+        .from("orders")
+        .select("*", { count: "exact", head: true });
+
+      const waiting = await supabase
+        .from("orders")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "Menunggu konfirmasi");
+
+      setProducts(p.count || 0);
+      setOrders(o.count || 0);
+      setPending(waiting.count || 0);
+    }
+
+    loadData();
+  }, []);
+
   return (
-    <>
-      <div className="admin-title">
-        <div>
-          <span className="eyebrow">Overview</span>
-          <h1>Dashboard</h1>
-        </div>
-      </div>
+    <section className="section">
+      <h1>Dashboard Admin</h1>
+
       <div className="stats-grid">
-        <article>
-          <small>Total Produk</small>
-          <strong>{products.length}</strong>
+        <article className="info-card">
+          <h3>Total Produk</h3>
+          <h2>{products}</h2>
         </article>
-        <article>
-          <small>Total Pesanan</small>
-          <strong>{orders.length}</strong>
+
+        <article className="info-card">
+          <h3>Total Pesanan</h3>
+          <h2>{orders}</h2>
         </article>
-        <article>
-          <small>Pesanan Hari Ini</small>
-          <strong>{todayOrders.length}</strong>
-        </article>
-        <article>
-          <small>Porsi Hari Ini</small>
-          <strong>{portions}</strong>
+
+        <article className="info-card">
+          <h3>Menunggu Konfirmasi</h3>
+          <h2>{pending}</h2>
         </article>
       </div>
-      <section className="admin-panel">
-        <h2>Ringkasan Penjualan</h2>
-        <p>
-          Total nilai pesanan tersimpan: <strong>{money(revenue)}</strong>
-        </p>
-        <p>Catatan: data pada versi demo tersimpan di browser ini.</p>
-      </section>
-    </>
+    </section>
   );
 }

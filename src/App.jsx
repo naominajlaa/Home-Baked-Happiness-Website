@@ -1,7 +1,9 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import Layout from "./Components/Layout.jsx";
 import AdminLayout from "./Components/AdminLayout.jsx";
 import { CartProvider } from "./Components/CartFeature.jsx";
+import { supabase } from "./lib/supabaseClient.js";
 import Home from "./Pages/Home.jsx";
 import Catalog from "./Pages/Catalog.jsx";
 import ProductDetail from "./Pages/ProductDetail.jsx";
@@ -19,12 +21,57 @@ import ManageEditions from "./Pages/Admin/Editions.jsx";
 import ManageTestimonials from "./Pages/Admin/Testimonials.jsx";
 import Settings from "./Pages/Admin/Settings.jsx";
 
+const ADMIN_EMAIL = "naominajlamr@gmail.com";
+
 function ProtectedAdmin() {
-  return localStorage.getItem("hbh_admin") ? (
-    <AdminLayout />
-  ) : (
-    <Navigate to="/admin/login" replace />
-  );
+  const navigate = useNavigate();
+  const [authorized, setAuthorized] = useState(false);
+  const [checking, setChecking] = useState(true);
+  const [authError, setAuthError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    const checkAdminSession = async () => {
+      try {
+        const {
+          data: { session },
+          error,
+        } = await supabase.auth.getSession();
+
+        if (error) throw error;
+
+        if (session?.user.email?.toLowerCase() !== ADMIN_EMAIL) {
+          if (session) {
+            const { error: signOutError } = await supabase.auth.signOut();
+            if (signOutError) throw signOutError;
+          }
+          if (active) navigate("/admin/login", { replace: true });
+          return;
+        }
+
+        if (active) setAuthorized(true);
+      } catch (error) {
+        console.error("Failed to verify admin session:", error);
+        if (active) {
+            setAuthError(
+              "Sesi admin tidak dapat diverifikasi. Coba muat ulang halaman.",
+            );
+        }
+      } finally {
+        if (active) setChecking(false);
+      }
+    };
+
+    checkAdminSession();
+    return () => {
+      active = false;
+    };
+  }, [navigate]);
+
+  if (checking) return null;
+  if (authError) return <p role="alert">{authError}</p>;
+  return authorized ? <AdminLayout /> : null;
 }
 
 export default function App() {

@@ -1,10 +1,21 @@
+import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { supabase } from "../lib/supabaseClient.js";
 
 export default function AdminLayout() {
   const navigate = useNavigate();
-  const logout = () => {
-    localStorage.removeItem("hbh_admin");
-    navigate("/admin/login");
+  const [logoutError, setLogoutError] = useState("");
+  const logout = async () => {
+    setLogoutError("");
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      navigate("/admin/login", { replace: true });
+    } catch (error) {
+      setLogoutError(
+        error instanceof Error ? error.message : "Gagal keluar dari akun.",
+      );
+    }
   };
   return (
     <div className="admin-shell">
@@ -19,6 +30,7 @@ export default function AdminLayout() {
         <button className="button button-light" onClick={logout}>
           Logout
         </button>
+        {logoutError && <p role="alert">{logoutError}</p>}
       </aside>
       <section className="admin-content">
         <Outlet />
