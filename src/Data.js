@@ -1,6 +1,6 @@
 export const categories = [
   "Semua",
-  "Katering",
+  "Catering",
   "Bakery",
   "Pastry",
   "Pudding",
