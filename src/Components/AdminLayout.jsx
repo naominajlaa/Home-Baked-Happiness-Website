@@ -21,7 +21,9 @@ export default function AdminLayout() {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <h2>HBH Admin</h2>
-        <NavLink to="/admin">Ringkasan</NavLink>
+        <NavLink to="/admin" end>
+          Ringkasan
+        </NavLink>
         <NavLink to="/admin/produk">Produk</NavLink>
         <NavLink to="/admin/pesanan">Pesanan</NavLink>
         <NavLink to="/admin/edisi">Edisi</NavLink>

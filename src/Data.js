@@ -7,7 +7,6 @@ export const categories = [
   "Dessert",
 ];
 
-export const initialEditions = [];
 export const initialTestimonials = [];
 
 export const money = (amount) =>

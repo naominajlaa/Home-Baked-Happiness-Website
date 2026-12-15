@@ -883,6 +883,18 @@ textarea:focus {
   gap: 16px;
 }
 
+.admin-edition-form {
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.edition-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .admin-form label,
 .check-row label,
 .admin-list label,

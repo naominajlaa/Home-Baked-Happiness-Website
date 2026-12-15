@@ -1,15 +1,44 @@
-import { getEditions } from "../Utils/storage";
+import { useEffect, useState } from "react";
 import ProductCard from "../Components/ProductCard";
 import { getWhatsAppUrl } from "../Utils/whatsapp";
 import { useProducts } from "../Utils/ProductsContext.jsx";
+import { fetchEditions } from "../Utils/supabaseApi";
 
 export default function Editions() {
-  const editions = getEditions().filter(({ active }) => active);
   const { products, loading, error } = useProducts();
-  if (loading) {
+  const [editions, setEditions] = useState([]);
+  const [editionsLoading, setEditionsLoading] = useState(true);
+  const [editionsError, setEditionsError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    fetchEditions()
+      .then((data) => {
+        if (active) setEditions(data.filter(({ active }) => active));
+      })
+      .catch((loadError) => {
+        if (active) {
+          setEditionsError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Gagal memuat edisi.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setEditionsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (loading || editionsLoading) {
     return (
       <section className="section page-section">
-        <p role="status">Memuat produk...</p>
+        <p role="status">Memuat edisi...</p>
       </section>
     );
   }
@@ -22,6 +51,16 @@ export default function Editions() {
       </section>
     );
   }
+  if (editionsError) {
+    return (
+      <section className="section page-section">
+        <p className="error-message" role="alert">
+          Edisi gagal dimuat: {editionsError}
+        </p>
+      </section>
+    );
+  }
+
   return (
     <section className="section page-section">
       <span className="eyebrow">Seasonal collection</span>

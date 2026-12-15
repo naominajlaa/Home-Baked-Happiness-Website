@@ -1,14 +1,39 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "../Components/ProductCard";
-import { getEditions } from "../Utils/storage";
 import { useProducts } from "../Utils/ProductsContext.jsx";
+import { fetchEditions } from "../Utils/supabaseApi";
 
 export default function Home() {
   const { products, loading, error } = useProducts();
+  const [editions, setEditions] = useState([]);
+  const [editionsError, setEditionsError] = useState("");
   const featured = products
     .filter(({ featured, available }) => featured && available)
     .slice(0, 3);
-  const editions = getEditions().filter(({ active }) => active);
+
+  useEffect(() => {
+    let active = true;
+
+    fetchEditions()
+      .then((data) => {
+        if (active) setEditions(data.filter(({ active }) => active));
+      })
+      .catch((loadError) => {
+        if (active) {
+          setEditionsError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Gagal memuat edisi.",
+          );
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <>
       <section className="hero">
@@ -61,6 +86,11 @@ export default function Home() {
         <span className="eyebrow">Special moments</span>
         <h2>Edisi Musiman</h2>
         <p>Temukan pilihan spesial untuk momen hari raya dan perayaan.</p>
+        {editionsError && (
+          <p className="error-message" role="alert">
+            Edisi gagal dimuat: {editionsError}
+          </p>
+        )}
         <div className="edition-grid">
           {editions.map((edition) => (
             <article className="edition-card" key={edition.id}>

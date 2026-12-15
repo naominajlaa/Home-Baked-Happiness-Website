@@ -55,6 +55,62 @@ export async function deleteProduct(id) {
   if (error) throw error;
 }
 
+// EDISI MUSIMAN
+export async function fetchEditions() {
+  const { data, error } = await supabase
+    .from("editions")
+    .select("*")
+    .order("created_at");
+
+  if (error) throw error;
+
+  return data.map((edition) => ({
+    id: edition.id,
+    name: edition.name,
+    period: edition.period,
+    active: edition.active,
+    banner: edition.banner,
+    productIds: edition.product_ids,
+  }));
+}
+
+export async function saveEdition(edition) {
+  const payload = {
+    name: edition.name,
+    period: edition.period,
+    active: edition.active,
+    banner: edition.banner || null,
+    product_ids: edition.productIds || [],
+  };
+
+  let query = supabase.from("editions");
+
+  if (edition.id) {
+    query = query.update(payload).eq("id", edition.id);
+  } else {
+    query = query.insert(payload);
+  }
+
+  const { data, error } = await query.select().single();
+
+  if (error) throw error;
+
+  return {
+    id: data.id,
+    name: data.name,
+    period: data.period,
+    active: data.active,
+    banner: data.banner,
+    productIds: data.product_ids,
+  };
+}
+
+export async function deleteEdition(id) {
+  const { error } = await supabase.from("editions").delete().eq("id", id);
+
+  if (error) throw error;
+}
+
 // UPLOAD FOTO
 export async function uploadProductImage(file) {
   const extension = file.name.split(".").pop();

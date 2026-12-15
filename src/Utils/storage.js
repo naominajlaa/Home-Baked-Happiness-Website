@@ -1,7 +1,4 @@
-import {
-  initialEditions,
-  initialTestimonials,
-} from "../Data.js";
+import { initialTestimonials } from "../Data.js";
 
 export const readData = (key, fallback) => {
   try {
@@ -15,7 +12,6 @@ export const readData = (key, fallback) => {
 export const saveData = (key, value) =>
   localStorage.setItem(key, JSON.stringify(value));
 
-export const getEditions = () => readData("hbh_editions", initialEditions);
 export const getTestimonials = () =>
   readData("hbh_testimonials", initialTestimonials);
 
