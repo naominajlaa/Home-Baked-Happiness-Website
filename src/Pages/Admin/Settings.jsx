@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { getWhatsAppNumber } from "../../Utils/whatsapp.js";
+import { readData } from "../../Utils/storage.js";
 
 export default function Settings() {
-  const saved = JSON.parse(localStorage.getItem("hbh_settings") || "{}");
+  const saved = readData("hbh_settings", {});
   const [form, setForm] = useState({
-    whatsapp: saved.whatsapp || "6281234567890",
+    whatsapp: getWhatsAppNumber(),
     address:
       saved.address ||
       "Jl. Kalimantan I No. 11, Jombang, Ciputat, Tangerang Selatan",

@@ -1,8 +1,12 @@
-import { getWhatsAppUrl } from "../Utils/whatsapp";
+import {
+  DEFAULT_WHATSAPP_NUMBER,
+  getWhatsAppNumber,
+  getWhatsAppUrl,
+} from "../Utils/whatsapp";
 import { readData } from "../Utils/storage.js";
 
 const defaults = {
-  whatsapp: "6281234567890",
+  whatsapp: DEFAULT_WHATSAPP_NUMBER,
   address: "Jl. Kalimantan I No. 11, Jombang, Ciputat, Tangerang Selatan",
   instagram: "@homebakedhappiness01",
   payment: "Transfer bank, QRIS, dan e-wallet",
@@ -10,6 +14,7 @@ const defaults = {
 
 export default function InfoContact() {
   const settings = { ...defaults, ...readData("hbh_settings", {}) };
+  settings.whatsapp = getWhatsAppNumber();
   const instagramHandle = settings.instagram.replace(/^@/, "");
 
   return (
