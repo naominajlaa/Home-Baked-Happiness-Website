@@ -28,14 +28,17 @@ export default function Editions() {
       <h1>Edisi Spesial</h1>
       <p>Katalog pilihan untuk momen perayaan dan hari raya.</p>
       {editions.map((edition) => {
-        const productIds =
-          edition.productIds ??
-          products
-            .filter((product) => product.available)
-            .slice(0, 3)
-            .map((product) => product.id);
+        const selectedProductIds = Array.isArray(edition.productIds)
+          ? edition.productIds
+          : products
+              .filter((product) => product.available)
+              .slice(0, 3)
+              .map((product) => product.id);
+        const selectedProductIdsSet = new Set(
+          selectedProductIds.map(String),
+        );
         const editionProducts = products.filter((product) =>
-          productIds.includes(product.id),
+          selectedProductIdsSet.has(String(product.id)),
         );
 
         return (
@@ -60,7 +63,7 @@ export default function Editions() {
                 </a>
               </div>
             </article>
-            <h2>Produk {edition.name}</h2>
+            <h2>Produk dalam edisi ({editionProducts.length})</h2>
             {editionProducts.length ? (
               <div className="product-grid">
                 {editionProducts.map((product) => (
