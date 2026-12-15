@@ -92,6 +92,11 @@ export default function Login() {
           </p>
         )}
         <a href="/">Kembali ke website</a>
+        {new URLSearchParams(window.location.search).get("app") === "admin" ? (
+          <p>Tekan Install di browser untuk memasang aplikasi Admin.</p>
+        ) : (
+          <a href="/admin-app">Buka aplikasi Admin untuk dipasang</a>
+        )}
       </form>
     </main>
   );
