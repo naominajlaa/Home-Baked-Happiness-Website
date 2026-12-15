@@ -661,6 +661,42 @@ textarea:focus {
   gap: 14px;
 }
 
+.manual-order-form {
+  margin-bottom: 32px;
+}
+
+.manual-order-items {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #ffd16638;
+  border-radius: 6px;
+}
+
+.manual-order-items legend {
+  padding: 0 6px;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.manual-order-item {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(100px, 0.7fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.manual-order-item .small-button {
+  min-height: 42px;
+}
+
+.manual-order-items > .small-button {
+  justify-self: start;
+}
+
 /* === Pesan sukses dan pesan error === */
 .success-message {
   color: #79d0a1 !important;
@@ -1257,6 +1293,14 @@ td small {
   .admin-shell,
   .admin-list {
     grid-template-columns: 1fr;
+  }
+
+  .manual-order-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .manual-order-item label:first-child {
+    grid-column: 1 / -1;
   }
 
   .site-footer {
