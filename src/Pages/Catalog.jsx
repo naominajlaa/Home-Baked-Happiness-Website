@@ -29,7 +29,7 @@ export default function Catalog() {
       <div className="catalog-tools">
         <input
           aria-label="Cari produk"
-          placeholder="Cari nama produk..."
+          placeholder="find.."
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
