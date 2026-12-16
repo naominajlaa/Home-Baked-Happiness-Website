@@ -9,6 +9,7 @@ export const getWhatsAppNumber = () => {
 
 export const getWhatsAppUrl = (
   message = "Halo Home Baked Happiness, saya ingin bertanya mengenai pemesanan.",
+  phoneNumber = getWhatsAppNumber(),
 ) => {
-  return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 };

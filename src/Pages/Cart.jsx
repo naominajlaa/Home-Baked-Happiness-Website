@@ -1,10 +1,11 @@
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import { getWhatsAppUrl } from "../Utils/whatsapp";
 import { useCart } from "../Components/CartFeature.jsx";
 import { getProductImage } from "../Utils/images";
 import { useProducts } from "../Utils/ProductsContext.jsx";
 
 export default function Cart() {
+  const { whatsappNumber } = useOutletContext();
   const { items, setQuantity, removeFromCart } = useCart();
   const { products, loading, error } = useProducts();
   if (loading) {
@@ -111,7 +112,7 @@ export default function Cart() {
           {canCheckout ? (
             <a
               className="button cart-checkout"
-              href={getWhatsAppUrl(message)}
+              href={getWhatsAppUrl(message, whatsappNumber)}
               target="_blank"
               rel="noreferrer"
             >

@@ -1,9 +1,9 @@
+import { useEffect, useState } from "react";
 import {
   DEFAULT_WHATSAPP_NUMBER,
-  getWhatsAppNumber,
   getWhatsAppUrl,
 } from "../Utils/whatsapp";
-import { readData } from "../Utils/storage.js";
+import { fetchSettings } from "../Utils/supabaseApi.js";
 
 const defaults = {
   whatsapp: DEFAULT_WHATSAPP_NUMBER,
@@ -13,9 +13,31 @@ const defaults = {
 };
 
 export default function InfoContact() {
-  const settings = { ...defaults, ...readData("hbh_settings", {}) };
-  settings.whatsapp = getWhatsAppNumber();
+  const [settings, setSettings] = useState(defaults);
+  const [error, setError] = useState("");
   const instagramHandle = settings.instagram.replace(/^@/, "");
+
+  useEffect(() => {
+    let active = true;
+
+    fetchSettings()
+      .then((savedSettings) => {
+        if (active) setSettings(savedSettings);
+      })
+      .catch((loadError) => {
+        if (active) {
+          setError(
+            loadError instanceof Error
+              ? loadError.message
+              : "Gagal memuat pengaturan website.",
+          );
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section className="section page-section">
@@ -25,6 +47,11 @@ export default function InfoContact() {
         Informasi pengiriman, pembayaran, dan cara menghubungi Home Baked
         Happiness.
       </p>
+      {error && (
+        <p className="error-message" role="alert">
+          Pengaturan dari Supabase gagal dimuat: {error}
+        </p>
+      )}
 
       <div className="info-grid">
         <article className="info-card">
@@ -52,7 +79,7 @@ export default function InfoContact() {
           <p>{settings.whatsapp}</p>
           <a
             className="button"
-            href={getWhatsAppUrl()}
+            href={getWhatsAppUrl(undefined, settings.whatsapp)}
             target="_blank"
             rel="noreferrer"
           >

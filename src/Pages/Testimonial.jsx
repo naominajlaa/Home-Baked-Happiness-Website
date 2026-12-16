@@ -1,15 +1,45 @@
-import { useState } from "react";
-import { getTestimonials, saveData } from "../Utils/storage";
+import { useEffect, useState } from "react";
+import {
+  addTestimonial,
+  fetchTestimonials,
+} from "../Utils/supabaseApi";
 
 export default function Testimonials() {
-  const [items, setItems] = useState(getTestimonials);
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [feedback, setFeedback] = useState("");
   const [saveError, setSaveError] = useState("");
   const visibleItems = items.filter(({ visible }) => visible);
 
-  const submitReview = (event) => {
+  useEffect(() => {
+    let active = true;
+
+    fetchTestimonials(true)
+      .then((testimonials) => {
+        if (active) setItems(testimonials);
+      })
+      .catch((error) => {
+        if (active) {
+          setSaveError(
+            error instanceof Error
+              ? error.message
+              : "Gagal memuat testimoni.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const submitReview = async (event) => {
     event.preventDefault();
     const trimmedName = name.trim();
     const trimmedMessage = message.trim();
@@ -19,24 +49,26 @@ export default function Testimonials() {
       return;
     }
 
-    const review = {
-      id: Date.now(),
-      name: trimmedName,
-      message: trimmedMessage,
-      visible: true,
-    };
-    const nextItems = [...items, review];
-
+    setSubmitting(true);
     try {
-      saveData("hbh_testimonials", nextItems);
-      setItems(nextItems);
+      const review = await addTestimonial({
+        name: trimmedName,
+        message: trimmedMessage,
+      });
+      setItems((current) => [review, ...current]);
       setName("");
       setMessage("");
       setFeedback("Terima kasih! Ulasan kamu sudah ditambahkan.");
       setSaveError("");
-    } catch {
-      setSaveError("Ulasan belum berhasil disimpan. Silakan coba lagi.");
+    } catch (error) {
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : "Ulasan belum berhasil disimpan. Silakan coba lagi.",
+      );
       setFeedback("");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -68,8 +100,8 @@ export default function Testimonials() {
             placeholder="Ceritakan pengalaman kamu..."
           />
         </label>
-        <button className="button" type="submit">
-          Kirim Ulasan
+        <button className="button" type="submit" disabled={submitting}>
+          {submitting ? "Mengirim..." : "Kirim Ulasan"}
         </button>
         {feedback && (
           <p className="success-message" role="status">
@@ -84,6 +116,7 @@ export default function Testimonials() {
       </form>
 
       <div className="testimonial-grid">
+        {loading && <p role="status">Memuat testimoni...</p>}
         {visibleItems.map((item) => (
           <blockquote key={item.id}>
             <p>“{item.message}”</p>
@@ -91,7 +124,9 @@ export default function Testimonials() {
           </blockquote>
         ))}
       </div>
-      {!visibleItems.length && <p>Belum ada testimoni yang ditampilkan.</p>}
+      {!loading && !visibleItems.length && (
+        <p>Belum ada testimoni yang ditampilkan.</p>
+      )}
     </section>
   );
 }

@@ -111,6 +111,86 @@ export async function deleteEdition(id) {
   if (error) throw error;
 }
 
+// TESTIMONI
+export async function fetchTestimonials(visibleOnly = false) {
+  let query = supabase
+    .from("testimonials")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (visibleOnly) query = query.eq("visible", true);
+
+  const { data, error } = await query;
+
+  if (error) throw error;
+
+  return data.map((item) => ({
+    id: item.id,
+    name: item.name,
+    message: item.message,
+    visible: item.visible,
+  }));
+}
+
+export async function addTestimonial({ name, message }) {
+  const { data, error } = await supabase
+    .from("testimonials")
+    .insert({ name: name.trim(), message: message.trim() })
+    .select()
+    .single();
+
+  if (error) throw error;
+
+  return data;
+}
+
+export async function updateTestimonialVisibility(id, visible) {
+  const { error } = await supabase
+    .from("testimonials")
+    .update({ visible })
+    .eq("id", id);
+
+  if (error) throw error;
+}
+
+export async function deleteTestimonial(id) {
+  const { error } = await supabase.from("testimonials").delete().eq("id", id);
+
+  if (error) throw error;
+}
+
+// PENGATURAN WEBSITE
+export async function fetchSettings() {
+  const { data, error } = await supabase
+    .from("site_settings")
+    .select("whatsapp, address, instagram, payment")
+    .eq("id", 1)
+    .single();
+
+  if (error) throw error;
+
+  return data;
+}
+
+export async function saveSettings(settings) {
+  const { data, error } = await supabase
+    .from("site_settings")
+    .update({
+      whatsapp: settings.whatsapp.trim(),
+      address: settings.address.trim(),
+      instagram: settings.instagram.trim(),
+      payment: settings.payment.trim(),
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", 1)
+    .select("whatsapp, address, instagram, payment")
+    .single();
+
+  if (error) throw error;
+
+  return data;
+}
+
 // UPLOAD FOTO
 export async function uploadProductImage(file) {
   const extension = file.name.split(".").pop();

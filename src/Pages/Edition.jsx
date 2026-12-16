@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import ProductCard from "../Components/ProductCard";
 import { getWhatsAppUrl } from "../Utils/whatsapp";
 import { useProducts } from "../Utils/ProductsContext.jsx";
 import { fetchEditions } from "../Utils/supabaseApi";
 
 export default function Editions() {
+  const { whatsappNumber } = useOutletContext();
   const { products, loading, error } = useProducts();
   const [editions, setEditions] = useState([]);
   const [editionsLoading, setEditionsLoading] = useState(true);
@@ -93,6 +95,7 @@ export default function Editions() {
                 <a
                   href={getWhatsAppUrl(
                     `Halo Home Baked Happiness, saya ingin menanyakan ketersediaan edisi ${edition.name}.`,
+                    whatsappNumber,
                   )}
                   target="_blank"
                   rel="noreferrer"

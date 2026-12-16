@@ -1,9 +1,25 @@
+import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useCart } from "./CartFeature.jsx";
+import { fetchSettings } from "../Utils/supabaseApi.js";
+import { saveData } from "../Utils/storage.js";
+import { getWhatsAppNumber } from "../Utils/whatsapp.js";
 
 export default function Layout() {
   const { items } = useCart();
   const cartCount = items.reduce((total, item) => total + item.quantity, 0);
+  const [whatsappNumber, setWhatsappNumber] = useState(getWhatsAppNumber());
+
+  useEffect(() => {
+    fetchSettings()
+      .then((settings) => {
+        saveData("hbh_settings", settings);
+        setWhatsappNumber(settings.whatsapp);
+      })
+      .catch((error) =>
+        console.error("Failed to load website settings from Supabase:", error),
+      );
+  }, []);
 
   return (
     <>
@@ -23,7 +39,7 @@ export default function Layout() {
         </Link>
       </header>
       <main>
-        <Outlet />
+        <Outlet context={{ whatsappNumber }} />
       </main>
       <footer className="site-footer">
         <div>
